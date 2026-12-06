@@ -26,6 +26,7 @@ import { trackCtaClick } from "@/lib/tracking"
 // OFFER, read live off /products/the-yeoman-sweep.js on 2026-09-26:
 //   21 in $199.99 vs $249.99 = 20%   26 in $299.99 vs $379.99 = 21%
 //   30 in $349.99 vs $449.99 = 22%  SOLD OUT (available: false)
+//   21 in SOLD OUT 2026-12-06 (owner); copy now says only the 26 in is left
 // MAX_OFF is computed on IN-STOCK sizes only, so the banner is true on a unit he can buy.
 // Free gear values are the PDP's own: 2 year warranty $50, One-Pass Yard $15, Tool Audit $12.
 // OWNER 2026-10-21: the 3 x 300L yard bags can no longer be sourced; replaced by a free 2 year warranty at the same $50.
@@ -110,7 +111,7 @@ const REASONS: Reason[] = [
     title: "Get yours in the garage before it sells out again this fall",
     image: IMG.hero,
     alt: "A man pushing the Yeoman Sweep across a leaf covered lawn in full autumn color, hopper loaded with maple leaves",
-    body: "A leaf tool sells in one window: the few weeks when the leaves actually come down. That window is opening now, and the 30 inch has already sold out. The 21 and 26 inch are in stock today and shipping from our US warehouse.",
+    body: "A leaf tool sells in one window: the few weeks when the leaves actually come down. That window is opening now, and the 21 and 30 inch have already sold out. The 26 inch is in stock today and shipping from our US warehouse.",
     highlight: "Order now and it is ready for the first big drop, not on your wish list while the leaves pile up.",
   },
   {
@@ -268,7 +269,7 @@ export default function BeforeItSellsOutPage() {
             <span className="text-[#C86F4C]">Sells Out Again This Fall</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground mt-4 leading-relaxed text-pretty max-w-md mx-auto">
-            The leaves are about to come down and the 30 inch is already gone. Get a Sweep in the garage now, and this
+            The leaves are about to come down and the 21 and 30 inch are already gone. Get a Sweep in the garage now, and this
             fall is one walk across the lawn instead of every Saturday on your knees with a bag.
           </p>
         </div>
@@ -353,8 +354,8 @@ export default function BeforeItSellsOutPage() {
             The Leaves Are Coming. Get Yours While It Is Still In Stock.
           </h2>
           <p className="text-lg text-muted-foreground mb-6 text-pretty leading-relaxed max-w-md mx-auto">
-            Up to {MAX_OFF} off, {FREE_GEAR} of free gear, and free shipping from our US warehouse. The 30 inch is
-            gone. Get set up before the 21 and 26 inch go the same way.
+            Up to {MAX_OFF} off, {FREE_GEAR} of free gear, and free shipping from our US warehouse. The 21 and 30 inch
+            are gone. Get set up before the 26 inch goes the same way.
           </p>
 
           <div className="flex items-center justify-center gap-3 mb-8 flex-wrap">
@@ -487,7 +488,7 @@ export default function BeforeItSellsOutPage() {
             },
             {
               q: "Which size should I get?",
-              a: "The 26 inch suits an average suburban yard, with a wider sweep for fewer passes. The 21 inch is built for small yards and quick touch-ups. The 30 inch has already sold out this fall.",
+              a: "The 26 inch suits an average suburban yard, with a wider sweep for fewer passes, and it is the size still in stock. The 21 and 30 inch have already sold out this fall.",
             },
             {
               q: "Is it hard to push?",

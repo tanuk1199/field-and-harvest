@@ -31,6 +31,7 @@ import { SALE_END, SALE_END_SHORT } from "./sale"
 //   21 in  45323703779371  $229.99 / $289.99   save $60.00 (20.7%)
 //   26 in  45323396120619  $299.99 / $379.99   save $80.00 (21.1%)  Most popular
 //   30 in  45323396153387  SOLD OUT ($349.99 / $449.99)  not shown
+//   21 in  SOLD OUT 2026-12-06 (owner): removed from SIZES, shown greyed in SOLD_OUT
 // Savings are shown in WHOLE DOLLARS off (owner, Tobe, 2026-10-18), FLOORED,
 // never rounded up, so the 21 in reads $60 off and the 26 in reads $80 off.
 // "Up to $80 off" rests on the 26 in only.
@@ -80,15 +81,6 @@ type Size = {
 
 const SIZES: Size[] = [
   {
-    key: "21",
-    label: "21 in",
-    sublabel: "For a smaller lawn and tight beds",
-    badge: null,
-    price: 229.99,
-    compareAt: 289.99,
-    variantId: "45323703779371",
-  },
-  {
     key: "26",
     label: "26 in",
     sublabel: "The size most yards take",
@@ -99,7 +91,7 @@ const SIZES: Size[] = [
   },
 ]
 
-const DEFAULT_SIZE = 1 // the 26 in: most popular, and the size that carries "up to $80 off"
+const DEFAULT_SIZE = 0 // the 26 in, the only size left in stock (21 in sold out 2026-12-06): most popular, and the size that carries "up to $80 off"
 
 const GIFTS = [
   { title: "3 x 300L Yard Bags", value: "$50 value" },
@@ -751,19 +743,22 @@ export default function EarlyBlackFridaySweep() {
                           </button>
                         )
                       })}
-                      {/* The 30 in, sold out (owner 2026-10-18). Shown, never selectable. */}
+                      {/* Sold-out sizes (30 in 2026-10-18, 21 in 2026-12-06). Shown, never selectable. */}
+                      {["21 in", "30 in"].map((label) => (
                       <div
+                        key={label}
                         aria-disabled="true"
                         className="flex w-full cursor-not-allowed items-center justify-between gap-3 rounded-lg border-2 border-dashed border-border bg-muted/40 p-4 text-left opacity-60"
                       >
                         <span className="flex min-w-0 items-center gap-3">
                           <span className="flex h-5 w-5 shrink-0 rounded-full border-2 border-border" aria-hidden="true" />
-                          <span className="block text-base font-bold leading-tight text-muted-foreground line-through">30 in</span>
+                          <span className="block text-base font-bold leading-tight text-muted-foreground line-through">{label}</span>
                         </span>
                         <span className="shrink-0 rounded bg-foreground/80 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-background">
                           Sold out
                         </span>
                       </div>
+                      ))}
                     </div>
                   </div>
 
