@@ -41,8 +41,6 @@ type Reason = {
   clip?: string
   body: string
   highlight: string
-  /** verbatim review from the PDP, never paraphrased */
-  quote?: { text: string; who: string }
   cta?: string
 }
 
@@ -78,10 +76,6 @@ const C = {
     "Most of us learned kindling the same way: one hand holds the stick, the other brings the hatchet down beside it. Plenty of folks do it that way for forty years because nobody ever showed them another one. Here's the other one, and six reasons they don't go back.",
   heroCta: "See The Woodshed, $81 Off",
   trustLine: "Free 1 year warranty · 30 days to decide · Free US shipping",
-  heroQuote: {
-    text: "Absolute game changer when it comes to splitting kindling. I\u2019ve heated my house with wood for over 40 years- how did I not know about this?!",
-    who: "Karen Vail, Verified Purchase",
-  },
   reasons: [
     {
       badge: "YOUR FINGERS",
@@ -91,10 +85,6 @@ const C = {
       alt: "A split stands by itself in the steel ring in front of a lit wood stove, then one hammer blow drops it in two halves",
       body: "Kindling is too thin to stand up by itself. That's why your other hand ends up on it, inches from the edge. Set that same stick in the ring and it stays standing. You let go, pick up the hammer and hit the top.",
       highlight: "Nobody has to hold it anymore.",
-      quote: {
-        text: "As an old fart it gets more difficult to split wood and this is like having someone hold it and if you miss your swing you wonk kill that friend!!!",
-        who: "Jeffrey S. Richards, Verified Purchase",
-      },
     },
     {
       badge: "THE SWING",
@@ -103,10 +93,6 @@ const C = {
       alt: "Close up of the fixed splitting head with a split piece opened on either side of it",
       body: "The blade is fixed in the frame, down under the ring, and it never moves. Your hammer drives the wood onto it and the stick opens up. Any 2 to 5 lb hammer, small sledge or rubber mallet in the garage will do it.",
       highlight: "Same good whack. The sharp part sits still.",
-      quote: {
-        text: "This thing is amazing. I will never got back to splitting logs for kindling with an axe. Safe, convenient, and quick",
-        who: "GROWF, Verified Purchase",
-      },
     },
     {
       badge: "THE KINDLING BOX",
@@ -116,10 +102,6 @@ const C = {
       alt: "A split drops into the ring, a hammer opens it, more sticks follow, and a crate sits full of fresh kindling",
       body: "With a hatchet you stand the stick up, it tips over, and you stand it up again. Here you drop one in, hit it, and drop in the next. Run the halves back through and they come out thinner every pass.",
       highlight: "A few minutes before supper and you're set for tomorrow's fire.",
-      quote: {
-        text: "Stop using a hatchet. Buy this. It cut my best hatchet pieces in half to thirds in half the time with half the work and safely. Great buy \u{1F44C}",
-        who: "Gearhead7654, Verified Purchase",
-      },
     },
     {
       badge: "YOUR BACK",
@@ -129,10 +111,6 @@ const C = {
       alt: "A drill drives a screw through the base of the splitter and into a stump beside the woodpile",
       body: "There are holes in the base. Run a few wood screws through them into a stump and it's planted. Pick a tall stump and you make the whole batch standing up, instead of bent over a chopping block.",
       highlight: "Set it up once and it's there every time you walk out to the pile.",
-      quote: {
-        text: "Works great for kindling! Mounted it on a log at the right height so I don't have to bend over. Well worth the money.",
-        who: "Rich, Verified Purchase",
-      },
     },
     {
       badge: "THE WHOLE HOUSE",
@@ -141,10 +119,6 @@ const C = {
       alt: "A boy swings a rubber mallet onto a split standing in the ring while his dad watches",
       body: "The hatchet was always one person's job. This one you can hand off. It doesn't take a strong arm or a practiced aim, so whoever's home can fill the box, and the kids can knock out a pile with a small mallet while you watch.",
       highlight: "The fire isn't waiting on you to get home.",
-      quote: {
-        text: "Makes splitting wood so simple! If you can swing a mallet even without a lot of strength, you can make kindling.",
-        who: "Lisa L, Verified Purchase",
-      },
     },
     {
       badge: "30 DAYS TO DECIDE",
@@ -444,11 +418,6 @@ export default function DitchingTheHatchetPage() {
         </a>
 
         <p className="mt-4 text-center text-sm text-foreground font-medium text-balance">{C.trustLine}</p>
-
-        <blockquote className="mt-6 border-l-4 border-[#DDA15E] bg-[#F4EFE3] rounded-r-lg px-4 py-3">
-          <p className="text-sm italic text-foreground/85 leading-relaxed">&ldquo;{C.heroQuote.text}&rdquo;</p>
-          <p className="mt-1.5 text-xs font-bold text-foreground">{C.heroQuote.who}</p>
-        </blockquote>
       </section>
 
       {/* REASONS */}
@@ -475,13 +444,6 @@ export default function DitchingTheHatchetPage() {
             <p className="text-foreground/80 text-pretty leading-relaxed text-base">
               {r.body} <span className="font-bold text-foreground">{r.highlight}</span>
             </p>
-
-            {r.quote && (
-              <blockquote className="mt-5 border-l-4 border-[#DDA15E] bg-[#F4EFE3] rounded-r-lg px-4 py-3">
-                <p className="text-sm italic text-foreground/85 leading-relaxed">&ldquo;{r.quote.text}&rdquo;</p>
-                <p className="mt-1.5 text-xs font-bold text-foreground">{r.quote.who}</p>
-              </blockquote>
-            )}
 
           </div>
         ))}
